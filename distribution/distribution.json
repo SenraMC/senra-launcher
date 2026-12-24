@@ -229,159 +229,27 @@
           }
         },
         {
-          "id": "fr.senramc.mods:senra-gravity:1.5.2-port.8+mc1.21.11@jar",
-          "name": "Senra Gravité",
+          "id": "fr.senramc.mods:senra-mod:1.0.0@jar",
+          "name": "Senra Mod",
           "type": "FabricMod",
           "required": {
             "value": true,
             "def": true
           },
           "artifact": {
-            "size": 132103,
-            "MD5": "db2b56e28f5ef81fc3f7000919aa1c65",
-            "url": "https://raw.githubusercontent.com/SenraMC/senra-launcher/main/distribution/fichiers/mods/senra-gravity.jar"
+            "size": 20268323,
+            "MD5": "4c5ada904864cd6a73b0ccce0a070350",
+            "url": "https://raw.githubusercontent.com/SenraMC/senra-launcher/main/distribution/fichiers/mods/senra-mod-1.0.0.jar"
           },
           "senra": {
             "categorie": "obligatoires",
-            "desc": "Les changements de gravité du serveur (mod maison).",
+            "desc": "Tout Senra en un seul mod : menus, carte ninja, combat, académie, missions, roue, corbeau, interactions et gravité.",
             "maison": true,
             "icone": null,
             "libs": [
               "cloth-config"
             ],
-            "version": "1.5.2-port.8+mc1.21.11"
-          }
-        },
-        {
-          "id": "fr.senramc.mods:senra-hud:1.9.4@jar",
-          "name": "SenraHUD",
-          "type": "FabricMod",
-          "required": {
-            "value": true,
-            "def": true
-          },
-          "artifact": {
-            "size": 6220391,
-            "MD5": "5d0b713d24e722527b985766de24b5a4",
-            "url": "https://raw.githubusercontent.com/SenraMC/senra-launcher/main/distribution/fichiers/mods/senra-hud-1.9.4.jar"
-          },
-          "senra": {
-            "categorie": "obligatoires",
-            "desc": "Les menus de Senra : écran titre, menu Échap, chargement et connexion (mod maison).",
-            "maison": true,
-            "icone": null,
-            "libs": [],
-            "version": "1.9.4"
-          }
-        },
-        {
-          "id": "fr.senramc.mods:senra-academie:2.8.5+mc1.21.11@jar",
-          "name": "Senra Académie",
-          "type": "FabricMod",
-          "required": {
-            "value": true,
-            "def": true
-          },
-          "artifact": {
-            "size": 2774266,
-            "MD5": "5c0df0b3931964bdc1c589d1281ba8db",
-            "url": "https://raw.githubusercontent.com/SenraMC/senra-launcher/main/distribution/fichiers/mods/senra-academie.jar"
-          },
-          "senra": {
-            "categorie": "obligatoires",
-            "desc": "L'épreuve des mudras des cours de l'Académie (mod maison).",
-            "maison": true,
-            "icone": null,
-            "libs": [],
-            "version": "2.8.5+mc1.21.11"
-          }
-        },
-        {
-          "id": "fr.senramc.mods:senra-missions:1.0.8@jar",
-          "name": "SenraMissions",
-          "type": "FabricMod",
-          "required": {
-            "value": true,
-            "def": true
-          },
-          "artifact": {
-            "size": 2047251,
-            "MD5": "a7f87568ddc7ffebb362f24249eab94c",
-            "url": "https://raw.githubusercontent.com/SenraMC/senra-launcher/main/distribution/fichiers/mods/senra-missions.jar"
-          },
-          "senra": {
-            "categorie": "obligatoires",
-            "desc": "Le tableau des missions (rangs E à SS) et le journal de mission sur parchemin vert (mod maison).",
-            "maison": true,
-            "icone": null,
-            "libs": [],
-            "version": "1.0.8"
-          }
-        },
-        {
-          "id": "fr.senramc.mods:senra-roue:1.0.19@jar",
-          "name": "Senra Roue",
-          "type": "FabricMod",
-          "required": {
-            "value": true,
-            "def": true
-          },
-          "artifact": {
-            "size": 300503,
-            "MD5": "dd03cadfbaf4adce81dd6355e78d3bbe",
-            "url": "https://raw.githubusercontent.com/SenraMC/senra-launcher/main/distribution/fichiers/mods/senra-roue.jar"
-          },
-          "senra": {
-            "categorie": "obligatoires",
-            "desc": "La roue d'actions ninja, raccourcis de commandes (mod maison).",
-            "maison": true,
-            "icone": null,
-            "libs": [],
-            "version": "1.0.19"
-          }
-        },
-        {
-          "id": "fr.senramc.mods:senra-interaction:1.5.0+mc1.21.11@jar",
-          "name": "Senra Interaction",
-          "type": "FabricMod",
-          "required": {
-            "value": true,
-            "def": true
-          },
-          "artifact": {
-            "size": 265803,
-            "MD5": "c44571d7b6e3defe4453e64cde11e60e",
-            "url": "https://raw.githubusercontent.com/SenraMC/senra-launcher/main/distribution/fichiers/mods/senra-interaction-1.5.0.jar"
-          },
-          "senra": {
-            "categorie": "obligatoires",
-            "desc": "Alt maintenu : un curseur pour agir sur les joueurs (menottes, soins, coma) et les touches de Senra (mod maison).",
-            "maison": true,
-            "icone": null,
-            "libs": [],
-            "version": "1.5.0+mc1.21.11"
-          }
-        },
-        {
-          "id": "fr.senramc.mods:senra-corbeau:1.0.0+mc1.21.11@jar",
-          "name": "Senra Corbeau",
-          "type": "FabricMod",
-          "required": {
-            "value": true,
-            "def": true
-          },
-          "artifact": {
-            "size": 8000265,
-            "MD5": "9f3193a6216c5ef916a60204e0c8f6ed",
-            "url": "https://raw.githubusercontent.com/SenraMC/senra-launcher/main/distribution/fichiers/mods/senra-corbeau-1.0.0.jar"
-          },
-          "senra": {
-            "categorie": "obligatoires",
-            "desc": "L'écran du corbeau messager (mod maison).",
-            "maison": true,
-            "icone": null,
-            "libs": [],
-            "version": "1.0.0+mc1.21.11"
+            "version": "1.0.0"
           }
         },
         {
@@ -1085,7 +953,7 @@
           "senra": {
             "categorie": "bibliotheque",
             "pour": [
-              "senra-gravity",
+              "senra-mod",
               "moreculling"
             ],
             "libs": [],
