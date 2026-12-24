@@ -393,9 +393,9 @@
             "def": true
           },
           "artifact": {
-            "size": 6626165,
-            "MD5": "86eaed837af44e338b90820a2199deac",
-            "url": "https://raw.githubusercontent.com/SenraMC/senra-launcher/main/distribution/fichiers/mods/armourers-workshop-senra-2.jar"
+            "size": 6628658,
+            "MD5": "9c39231d35cc129359067693f930646f",
+            "url": "https://raw.githubusercontent.com/SenraMC/senra-launcher/main/distribution/fichiers/mods/armourers-workshop-senra-3.jar"
           },
           "senra": {
             "categorie": "obligatoires",
