@@ -253,7 +253,7 @@
           }
         },
         {
-          "id": "fr.senramc.mods:senra-hud:1.9.3@jar",
+          "id": "fr.senramc.mods:senra-hud:1.9.4@jar",
           "name": "SenraHUD",
           "type": "FabricMod",
           "required": {
@@ -261,9 +261,9 @@
             "def": true
           },
           "artifact": {
-            "size": 6218615,
-            "MD5": "088bdae250fb2d66a89e7f5453f4acd9",
-            "url": "https://raw.githubusercontent.com/SenraMC/senra-launcher/main/distribution/fichiers/mods/senra-hud.jar"
+            "size": 6220391,
+            "MD5": "5d0b713d24e722527b985766de24b5a4",
+            "url": "https://raw.githubusercontent.com/SenraMC/senra-launcher/main/distribution/fichiers/mods/senra-hud-1.9.4.jar"
           },
           "senra": {
             "categorie": "obligatoires",
@@ -271,29 +271,7 @@
             "maison": true,
             "icone": null,
             "libs": [],
-            "version": "1.9.3"
-          }
-        },
-        {
-          "id": "fr.senramc.mods:senra-cam:1.6.0+mc1.21.11@jar",
-          "name": "Senra Cam",
-          "type": "FabricMod",
-          "required": {
-            "value": true,
-            "def": true
-          },
-          "artifact": {
-            "size": 14688,
-            "MD5": "fa05dc7ea7e0308056ea419c61184dab",
-            "url": "https://raw.githubusercontent.com/SenraMC/senra-launcher/main/distribution/fichiers/mods/senra-cam.jar"
-          },
-          "senra": {
-            "categorie": "obligatoires",
-            "desc": "Vue par-dessus l'épaule dans le cycle F5, touche O pour changer d'épaule (mod maison).",
-            "maison": true,
-            "icone": null,
-            "libs": [],
-            "version": "1.6.0+mc1.21.11"
+            "version": "1.9.4"
           }
         },
         {
@@ -316,28 +294,6 @@
             "icone": null,
             "libs": [],
             "version": "2.8.5+mc1.21.11"
-          }
-        },
-        {
-          "id": "fr.senramc.mods:chatsplit:1.4.1+mc1.21.11@jar",
-          "name": "ChatSplit",
-          "type": "FabricMod",
-          "required": {
-            "value": true,
-            "def": true
-          },
-          "artifact": {
-            "size": 41983,
-            "MD5": "42595a5d88945e326ed27de64f0af661",
-            "url": "https://raw.githubusercontent.com/SenraMC/senra-launcher/main/distribution/fichiers/mods/chatsplit.jar"
-          },
-          "senra": {
-            "categorie": "obligatoires",
-            "desc": "Le chat séparé en onglets HRP, RP et Staff, avec historique et messages non lus (mod maison).",
-            "maison": true,
-            "icone": null,
-            "libs": [],
-            "version": "1.4.1+mc1.21.11"
           }
         },
         {
@@ -385,25 +341,69 @@
           }
         },
         {
-          "id": "fr.senramc.mods:senra-dressing:1.0.6+mc1.21.11@jar",
-          "name": "Senra Dressing",
+          "id": "fr.senramc.mods:senra-interaction:1.5.0+mc1.21.11@jar",
+          "name": "Senra Interaction",
           "type": "FabricMod",
           "required": {
             "value": true,
             "def": true
           },
           "artifact": {
-            "size": 2520647,
-            "MD5": "2996c929e7a075c5e95db9fe27abef58",
-            "url": "https://raw.githubusercontent.com/SenraMC/senra-launcher/main/distribution/fichiers/mods/senra-dressing.jar"
+            "size": 265803,
+            "MD5": "c44571d7b6e3defe4453e64cde11e60e",
+            "url": "https://raw.githubusercontent.com/SenraMC/senra-launcher/main/distribution/fichiers/mods/senra-interaction-1.5.0.jar"
           },
           "senra": {
             "categorie": "obligatoires",
-            "desc": "Dressing des tenues RP : aperçu du personnage en 360°, skins enregistrés, copies à emporter ; s'ouvre avec la touche de l'inventaire dans la zone (mod maison).",
+            "desc": "Alt maintenu : un curseur pour agir sur les joueurs (menottes, soins, coma) et les touches de Senra (mod maison).",
             "maison": true,
             "icone": null,
             "libs": [],
-            "version": "1.0.6+mc1.21.11"
+            "version": "1.5.0+mc1.21.11"
+          }
+        },
+        {
+          "id": "fr.senramc.mods:senra-corbeau:1.0.0+mc1.21.11@jar",
+          "name": "Senra Corbeau",
+          "type": "FabricMod",
+          "required": {
+            "value": true,
+            "def": true
+          },
+          "artifact": {
+            "size": 8000265,
+            "MD5": "9f3193a6216c5ef916a60204e0c8f6ed",
+            "url": "https://raw.githubusercontent.com/SenraMC/senra-launcher/main/distribution/fichiers/mods/senra-corbeau-1.0.0.jar"
+          },
+          "senra": {
+            "categorie": "obligatoires",
+            "desc": "L'écran du corbeau messager (mod maison).",
+            "maison": true,
+            "icone": null,
+            "libs": [],
+            "version": "1.0.0+mc1.21.11"
+          }
+        },
+        {
+          "id": "fr.senramc.mods:armourers-workshop:3.4.0-beta.3-senra@jar",
+          "name": "Armourer's Workshop (Senra)",
+          "type": "FabricMod",
+          "required": {
+            "value": true,
+            "def": true
+          },
+          "artifact": {
+            "size": 6615551,
+            "MD5": "f6a5a55d9065fb61e3d0348f6b80cb60",
+            "url": "https://raw.githubusercontent.com/SenraMC/senra-launcher/main/distribution/fichiers/mods/armourers-workshop-senra.jar"
+          },
+          "senra": {
+            "categorie": "obligatoires",
+            "desc": "Les tenues et les armes en 3D. D'après Armourer's Workshop de RiskyKen et SAGESSE, modifié pour Senra, licence CC BY-NC-SA 3.0.",
+            "maison": true,
+            "icone": null,
+            "libs": [],
+            "version": "3.4.0-beta.3-senra"
           }
         },
         {
