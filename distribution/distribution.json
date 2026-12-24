@@ -229,7 +229,7 @@
           }
         },
         {
-          "id": "fr.senramc.mods:senra-mod:1.1.0@jar",
+          "id": "fr.senramc.mods:senra-mod:1.2.0@jar",
           "name": "Senra Mod",
           "type": "FabricMod",
           "required": {
@@ -237,9 +237,9 @@
             "def": true
           },
           "artifact": {
-            "size": 20269451,
-            "MD5": "6718de8bffa9d81cda568438d6c0920f",
-            "url": "https://raw.githubusercontent.com/SenraMC/senra-launcher/main/distribution/fichiers/mods/senra-mod-1.1.0.jar"
+            "size": 20269574,
+            "MD5": "b830ef826f2b1b131cd0831ca3d78d09",
+            "url": "https://raw.githubusercontent.com/SenraMC/senra-launcher/main/distribution/fichiers/mods/senra-mod-1.2.0.jar"
           },
           "senra": {
             "categorie": "obligatoires",
