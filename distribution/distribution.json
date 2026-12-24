@@ -229,7 +229,7 @@
           }
         },
         {
-          "id": "fr.senramc.mods:senra-mod:1.2.0@jar",
+          "id": "fr.senramc.mods:senra-mod:1.2.1@jar",
           "name": "Senra Mod",
           "type": "FabricMod",
           "required": {
@@ -237,9 +237,9 @@
             "def": true
           },
           "artifact": {
-            "size": 20269574,
-            "MD5": "b830ef826f2b1b131cd0831ca3d78d09",
-            "url": "https://raw.githubusercontent.com/SenraMC/senra-launcher/main/distribution/fichiers/mods/senra-mod-1.2.0.jar"
+            "size": 20304477,
+            "MD5": "bb9b4397af2b0c0bb53edb1f600a56d1",
+            "url": "https://raw.githubusercontent.com/SenraMC/senra-launcher/main/distribution/fichiers/mods/senra-mod-1.2.1.jar"
           },
           "senra": {
             "categorie": "obligatoires",
@@ -250,28 +250,6 @@
               "cloth-config"
             ],
             "version": "1.1.0"
-          }
-        },
-        {
-          "id": "fr.senramc.mods:senrarelance:1.0.0@jar",
-          "name": "Senra Relance",
-          "type": "FabricMod",
-          "required": {
-            "value": true,
-            "def": true
-          },
-          "artifact": {
-            "size": 8734,
-            "MD5": "0d5ddd11c88abebfe2f749420d14dff7",
-            "url": "https://raw.githubusercontent.com/SenraMC/senra-launcher/main/distribution/fichiers/mods/senrarelance-1.0.0.jar"
-          },
-          "senra": {
-            "categorie": "obligatoires",
-            "desc": "Montre sur la barre de jutsu quand une technique peut être relancée, et le temps qu'il reste.",
-            "maison": true,
-            "icone": null,
-            "libs": [],
-            "version": "1.0.0"
           }
         },
         {
