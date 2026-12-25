@@ -229,7 +229,7 @@
           }
         },
         {
-          "id": "fr.senramc.mods:senra-mod:1.12.0@jar",
+          "id": "fr.senramc.mods:senra-mod:1.13.0@jar",
           "name": "Senra Mod",
           "type": "FabricMod",
           "required": {
@@ -237,19 +237,19 @@
             "def": true
           },
           "artifact": {
-            "size": 20391381,
-            "MD5": "0d68f7c162051c9831368c35c0325155",
-            "url": "https://raw.githubusercontent.com/SenraMC/senra-launcher/main/distribution/fichiers/mods/senra-mod-1.12.0.jar"
+            "size": 20104600,
+            "MD5": "9103d8ad12e29f59c3ad2b8b712b7c2f",
+            "url": "https://raw.githubusercontent.com/SenraMC/senra-launcher/main/distribution/fichiers/mods/senra-mod-1.13.0.jar"
           },
           "senra": {
             "categorie": "obligatoires",
-            "desc": "Tout Senra en un seul mod : menus, carte ninja, combat, académie, missions, roue, corbeau, interactions et gravité.",
+            "desc": "Tout Senra en un seul mod : menus, carte ninja, combat, académie, missions, corbeau, interactions et gravité.",
             "maison": true,
             "icone": null,
             "libs": [
               "cloth-config"
             ],
-            "version": "1.10.0"
+            "version": "1.13.0"
           }
         },
         {
