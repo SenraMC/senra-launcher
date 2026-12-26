@@ -4,7 +4,7 @@
   "servers": [
     {
       "id": "senra",
-      "name": "Senra Naruto RP",
+      "name": "Senra (en maintenance)",
       "description": "Serveur Minecraft roleplay Naruto.",
       "icon": "https://senramc.fr/assets/themes/senra-nuit/img/logo.png",
       "version": "1.0.0",
@@ -202,6 +202,28 @@
               }
             }
           ]
+        },
+        {
+          "id": "fr.senramc.mods:maintenance:1.0.0@jar",
+          "name": "Senra est en maintenance",
+          "type": "FabricMod",
+          "required": {
+            "value": true,
+            "def": true
+          },
+          "artifact": {
+            "size": 1,
+            "MD5": "00000000000000000000000000000000",
+            "url": "https://raw.githubusercontent.com/SenraMC/senra-launcher/main/distribution/MAINTENANCE"
+          },
+          "senra": {
+            "categorie": "obligatoires",
+            "desc": "Senra est fermé pour le moment. Suis les annonces sur le Discord.",
+            "maison": true,
+            "icone": null,
+            "libs": [],
+            "version": ""
+          }
         },
         {
           "id": "fr.senramc.mods:fabric-api:0.141.6+1.21.11@jar",
