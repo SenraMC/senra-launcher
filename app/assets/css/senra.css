@@ -30,7 +30,7 @@
   --font: 'Zen Kaku Gothic New', system-ui, 'Segoe UI', sans-serif;
   --brand: 'Shippori Mincho B1', 'Zen Kaku Gothic New', serif;
   --fs-title: 24px; --fs-section: 16px; --fs-kpi: 20px; --fs-body: 14px; --fs-small: 12px;
-  --laterale: 224px; --haut: 64px; --pad: 28px; --card-pad: 20px;
+  --haut: 44px; --dock: 92px; --encre: #0d0908; --creux: #1b1412; --trait: #3b302b; --ambre: #e6b566; --pad: 28px; --card-pad: 20px;
   --radius-card: 16px; --radius-well: 10px; --radius-art: 4px;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1); --t-press: 120ms; --t-hover: 150ms; --t-ui: 200ms;
 }
@@ -42,7 +42,7 @@ body {
   font: var(--fs-body)/20px var(--font); -webkit-font-smoothing: antialiased;
 }
 body, button, input, select, textarea { font-family: var(--font); color: var(--text); }
-body *:not(.marque b) { font-family: var(--font) !important; }
+body * { font-family: var(--font) !important; }
 /* fonds déjà floutés et assombris (fond_senra.jpg, outils/gen_fonds_launcher.py) : aucun filtre à recalculer ;
    ils tournent toutes les 6 s en fondu avec l'image de l'accueil (landing.js) */
 #senraFonds { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
@@ -55,7 +55,7 @@ body::before {
 }
 h1, h2, h3, p, dl, dd { margin: 0; }
 /* nos blocs sont pensés en border-box (les anciens réglages d'Helios restent en content-box) */
-#frameBar *, #senraLaterale *, #landingContainer *, #settingsTabMods *, #overlayContainer *, #welcomeContent *, .loginOptionsMainContent * { box-sizing: border-box; }
+#frameBar *, #senraLancement *, #senraNavReglages *, #landingContainer *, #settingsTabMods *, #overlayContainer *, #welcomeContent *, .loginOptionsMainContent * { box-sizing: border-box; }
 img, svg { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
 :focus-visible { outline: 2px solid var(--text); outline-offset: 2px; border-radius: 6px; }
@@ -66,167 +66,242 @@ a { color: inherit; text-decoration: none; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--control); border-radius: 8px; border: 2px solid transparent; background-clip: padding-box; box-shadow: none; }
 
-/* ---------- barre du haut (frame.ejs) ---------- */
+/* ---------- barre du haut (frame.ejs) : posée sur l'image, seuls le compte et les boutons de fenêtre ont un fond ---------- */
 #frameBar {
-  position: relative; z-index: 100; display: block; height: var(--haut);
-  background: var(--verre-cadre); border-bottom: 1px solid var(--contour);
-  /* pas de backdrop-filter : le fond est déjà flou, et le flou recalculé à chaque image rendait le défilement saccadé */
+  position: absolute; top: 0; left: 0; right: 0; z-index: 100; display: block; height: var(--haut); background: none; border: 0;
   -webkit-app-region: drag;
 }
 #frameResizableTop { position: absolute; top: 0; left: 0; right: 0; height: 3px; }
-#frameMain { display: flex; height: 100%; align-items: stretch; }
-#frameContentDarwin { width: auto; padding: 0 6px 0 16px; }
+#frameMain { display: flex; justify-content: flex-end; height: 100%; align-items: stretch; }
+#frameContentDarwin { width: auto; margin-right: auto; padding: 0 12px 0 16px; background: var(--encre); }
 #frameButtonDockDarwin { top: 0; right: 0; }
-#frameBar .marque {
-  flex: none; width: var(--laterale); box-sizing: border-box; display: flex; align-items: center; gap: 10px;
-  padding: 0 20px; border-right: 1px solid var(--contour);
-}
-#frameBar .marque img { width: 30px; height: 30px; border-radius: 8px; }
-#frameBar .marque b { font: 700 21px/1 var(--brand); letter-spacing: 0.01em; }
-#frameBar .haut { flex: 1; display: flex; align-items: center; gap: 16px; min-width: 0; padding-left: var(--pad); }
-#frameBar .portee { display: flex; align-items: baseline; gap: 12px; min-width: 0; white-space: nowrap; }
-#frameBar .portee strong { font-weight: 500; }
-#frameBar .portee span { color: var(--faint); font-size: 13px; overflow: hidden; text-overflow: ellipsis; }
-#frameBar .etat-serveur { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; white-space: nowrap; }
-.point { width: 7px; height: 7px; border-radius: 50%; background: var(--positive); flex: none; }
-.point.ferme { background: var(--faint); }
-#frameBar .espace { flex: 1; }
+#frameBar .haut { display: flex; padding-left: 16px; background: var(--encre); clip-path: polygon(22px 0, 100% 0, 100% 100%, 0 100%); margin-right: -1px; }
 #frameBar .compte {
-  display: flex; align-items: center; gap: 10px; height: 100%; padding: 0 16px 0 20px; border: 0; border-left: 1px solid var(--contour);
-  background: none; cursor: pointer; text-align: left; -webkit-app-region: no-drag; transition: background-color var(--t-hover) ease;
+  display: flex; align-items: center; gap: 10px; height: 100%; padding: 0 18px 0 22px; border: 0; background: none; cursor: pointer; text-align: left;
+  -webkit-app-region: no-drag;
 }
-#frameBar .compte:hover { background: var(--raised); }
-#frameBar .compte img { width: 30px; height: 30px; border-radius: 6px; image-rendering: pixelated; background: var(--raised); }
-#frameBar .compte div { white-space: nowrap; }
-#frameBar .compte b { display: block; font-weight: 500; }
-#frameBar .compte small { display: block; font-size: var(--fs-small); color: var(--faint); line-height: 16px; }
-#frameBar .compte svg { width: 14px; height: 14px; color: var(--faint); margin-left: 4px; }
-#frameButtonDockWin {
-  position: static; top: auto; right: auto; height: 100%; display: flex; border-left: 1px solid var(--contour);
-  -webkit-app-region: no-drag !important;
-}
+#frameBar .compte img { width: 24px; height: 24px; image-rendering: pixelated; background: var(--creux); }
+#frameBar .compte svg { width: 11px; height: 11px; color: var(--faint); }
+#frameBar .compte:hover svg { color: var(--text); }
+#user_text { position: static; min-width: 0; font-size: 14px; font-weight: 500; letter-spacing: 0; text-shadow: none; text-align: left; white-space: nowrap; }
+#frameButtonDockWin { position: static; top: auto; right: auto; height: 100%; display: flex; background: var(--encre); -webkit-app-region: no-drag !important; }
 #frameButtonDockWin > .frameButton:not(:first-child) { margin-left: 0; }
 .frameButton {
-  width: 46px; height: 100%; display: grid; place-items: center; border: 0; background: none; color: var(--muted); cursor: pointer;
+  width: 42px; height: 100%; display: grid; place-items: center; border: 0; background: none; color: var(--muted); cursor: pointer;
   transition: background-color var(--t-hover) ease, color var(--t-hover) ease;
 }
-.frameButton svg { width: 12px; height: 12px; }
+.frameButton svg { width: 11px; height: 11px; }
 .frameButton:hover, .frameButton:focus { background: var(--raised); color: var(--text); }
 #frameButton_close:hover, #frameButton_close:focus { background: #c42b1c !important; color: #fff; }
-/* hors de l'accueil et des réglages (connexion, bienvenue…), la barre ne montre que la marque */
-body:not([data-vue="landingContainer"]):not([data-vue="settingsContainer"]) #frameBar .haut > * { visibility: hidden; }
-body:not([data-vue="landingContainer"]):not([data-vue="settingsContainer"]) #frameBar .marque { border-right-color: transparent; }
+/* hors de l'accueil et des réglages (connexion, bienvenue…) : pas de compte ni de barre du bas */
+body:not([data-vue="landingContainer"]):not([data-vue="settingsContainer"]) #frameBar .haut,
+body:not([data-vue="landingContainer"]):not([data-vue="settingsContainer"]) #senraLancement { display: none; }
 
-/* ---------- le cadre : barre latérale + vues ---------- */
-#main {
-  position: absolute; top: var(--haut); left: 0; right: 0; bottom: 0; width: auto; height: auto; z-index: 10;
-  background: none;
-}
-#senraLaterale {
-  position: absolute; top: 0; bottom: 0; left: 0; width: var(--laterale); box-sizing: border-box;
-  display: flex; flex-direction: column; gap: 2px; padding: 14px 12px 16px; overflow: auto;
-  background: var(--verre-cadre); border-right: 1px solid var(--contour);
-  /* pas de backdrop-filter : le fond est déjà flou, et le flou recalculé à chaque image rendait le défilement saccadé */
-}
-.groupe { margin: 18px 10px 6px; font-size: var(--fs-small); color: var(--faint); }
-#senraLaterale .nav {
-  display: flex; align-items: center; gap: 10px; height: 32px; margin: 0 0 2px; padding: 0 10px; border: 0; border-radius: 8px;
-  background: none; color: var(--muted); font-size: var(--fs-body); text-align: left; cursor: pointer;
-  transition: color var(--t-hover) ease, background-color var(--t-hover) ease;
-}
-#senraLaterale .nav svg { width: 16px; height: 16px; flex: none; }
-#senraLaterale .nav:hover { color: var(--text); background: var(--raised); }
-#senraLaterale .nav[aria-current="page"] { color: #fff; background: var(--active); box-shadow: inset 0 0 0 1px var(--contour); }
-#senraLaterale .nav.maj { color: var(--pill-warning-ink); }
-#senraLaterale .nav[hidden] { display: none; }
-#senraLaterale .bas { margin-top: auto; display: grid; gap: 2px; }
-.version { margin: 10px 10px 0; font-size: var(--fs-small); color: var(--faint); }
-
+/* ---------- le cadre : les vues, et la barre du bas ---------- */
+#main { position: absolute; inset: 0; width: auto; height: auto; z-index: 10; background: none; }
 #welcomeContainer, #loginContainer, #waitingContainer, #loginOptionsContainer, #settingsContainer, #landingContainer {
-  position: absolute; top: 0; bottom: 0; right: 0; left: var(--laterale); width: auto; height: auto; box-sizing: border-box;
+  position: absolute; inset: 0; width: auto; height: auto; box-sizing: border-box;
 }
-body:not([data-vue="landingContainer"]):not([data-vue="settingsContainer"]) #senraLaterale { display: none; }
-#welcomeContainer, #loginContainer, #waitingContainer, #loginOptionsContainer { left: 0; }
+#landingContainer { bottom: var(--dock); padding: 0; overflow: clip; background: var(--encre); }
+#settingsContainer { top: var(--haut); bottom: var(--dock); flex-direction: column; }
 
-/* ---------- accueil ---------- */
-#landingContainer { padding: 24px var(--pad); overflow: hidden; }
+.point { width: 8px; height: 8px; border-radius: 50%; background: var(--positive); flex: none; }
+.point.ferme { background: var(--faint); }
+.point.attente { background: var(--ambre); }
+
+.dock {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 20; height: var(--dock); display: flex; align-items: center; padding-left: 24px;
+  background: var(--encre); border-top: 1px solid #241b18;
+}
+.dock .logo { width: 56px; height: 56px; object-fit: contain; margin-right: 22px; }
+.dock nav { display: flex; gap: 24px; height: 100%; }
+.dock .nav {
+  position: relative; display: flex; align-items: center; height: 100%; padding: 0; border: 0; background: none; color: var(--muted); font-size: 16px;
+  white-space: nowrap; cursor: pointer; transition: color var(--t-hover) ease;
+}
+.dock .nav:hover { color: var(--text); }
+.dock .nav[aria-current="page"] { color: var(--text); font-weight: 700; }
+.dock .nav[aria-current="page"]::after { content: ''; position: absolute; left: 0; right: 0; top: -1px; height: 3px; background: var(--accent); }
+.dock .nav.maj { color: var(--ambre); }
+.dock .nav[hidden] { display: none; }
+.dock .droite { margin-left: auto; display: flex; align-items: center; height: 100%; min-width: 0; }
+
+.etat { display: flex; align-items: center; gap: 10px; margin-right: 18px; padding: 0; border: 0; background: none; color: var(--text); text-align: left; white-space: nowrap; }
+.etat b { display: block; font-size: 14px; line-height: 18px; font-weight: 500; }
+.etat small { display: block; max-width: 24ch; overflow: hidden; text-overflow: ellipsis; font-size: 13px; line-height: 18px; color: var(--muted); }
+.etat svg { display: none; width: 11px; height: 11px; color: var(--muted); transform: rotate(180deg); }
+[data-proprietaire] .etat { height: 46px; margin-right: 12px; padding: 0 12px; border: 1px solid var(--trait); border-radius: 6px; cursor: pointer; }
+[data-proprietaire] .etat:hover, .choix-profil:hover { background: var(--creux); }
+[data-proprietaire] .etat svg { display: block; }
+
+.profil-lancement { position: relative; flex: none; margin-right: 16px; }
+.choix-profil {
+  display: flex; align-items: center; gap: 9px; height: 46px; padding: 0 12px; border: 1px solid var(--trait); border-radius: 6px; background: none; cursor: pointer;
+}
+.choix-profil b { font-size: 14px; font-weight: 500; max-width: 14ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.choix-profil svg { width: 11px; height: 11px; color: var(--muted); }
+.menu-profils {
+  position: absolute; right: 0; bottom: calc(100% + 36px); z-index: 10; min-width: 230px; padding: 6px; border-radius: 8px;
+  background: var(--encre); border: 1px solid var(--trait);
+}
+.menu-profils[hidden] { display: none; }
+.menu-profils button {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 9px 10px; border: 0; border-radius: 5px;
+  background: none; text-align: left; cursor: pointer; font-size: var(--fs-body);
+}
+.menu-profils button:hover { background: #241b18; }
+.menu-profils small { color: var(--faint); font-size: var(--fs-small); }
+.menu-profils svg { width: 12px; height: 12px; }
+.menu-profils hr { height: 1px; margin: 6px 4px; border: 0; background: var(--trait); }
+
+/* pendant la préparation du jeu, l'avancement remplace l'état et le profil ; en jeu, il reste sans barre */
+.avancement { display: none; width: 330px; min-width: 0; margin-right: 24px; }
+.avancement p { display: flex; justify-content: space-between; gap: 12px; }
+#launch_details_text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; line-height: 20px; font-weight: 500; }
+.avancement p span { flex: none; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.avancement .piste { height: 5px; margin-top: 8px; background: #332824; }
+.avancement .rempli { height: 100%; width: 0; background: var(--accent); transition: width 200ms linear; }
+[data-progres] .avancement, [data-enjeu] .avancement { display: block; }
+[data-enjeu]:not([data-progres]) .avancement { width: auto; }
+[data-enjeu]:not([data-progres]) .piste { display: none; }
+[data-progres] .etat, [data-progres] .profil-lancement, [data-enjeu] .etat, [data-enjeu] .profil-lancement { display: none; }
+
+/* #launch_button : mêmes identifiants que d'anciennes règles d'Helios */
+#launch_button {
+  flex: none; display: flex; align-items: center; justify-content: center; gap: 14px; width: 300px; height: 100%; margin: 0; padding: 0 0 0 24px; border: 0;
+  background: var(--primary); color: #fff; clip-path: polygon(40px 0, 100% 0, 100% 100%, 0 100%); cursor: pointer;
+  font-size: 30px; line-height: 1; font-weight: 700; letter-spacing: 0; text-shadow: none; transition: background-color var(--t-hover) ease;
+}
+#launch_button svg { width: 24px; height: 24px; }
+#launch_button:hover, #launch_button:focus { background: var(--primary-hover); text-shadow: none; }
+#launch_button:active { color: #fff; text-shadow: none; }
+#launch_button:focus-visible span { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+#launch_button[data-calme] { background: #2b211e; color: var(--text); font-size: 22px; }
+#launch_button[data-calme]:hover { background: #382b27; }
+#launch_button:disabled { cursor: default; pointer-events: none; }
+#launch_button:disabled, #launch_button:disabled:hover { background: #2b211e; color: var(--muted); font-size: 22px; }
+
+/* ---------- accueil : image, patch notes ---------- */
+.couverture { position: absolute; inset: 0; overflow: hidden; }
+.couverture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; opacity: 0; transition: opacity 1.6s ease; }
+.couverture img.visible { opacity: 1; }
+.couverture img.dessus, #senraFonds .fond.dessus { z-index: 1; }
+@media (prefers-reduced-motion: reduce) { .couverture img, #senraFonds .fond { transition: none; } }
+.reperes { position: absolute; left: 0; bottom: 0; display: flex; gap: 6px; padding: 6px 24px 4px; background: var(--encre); clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 100%, 0 100%); }
+.reperes button { width: 30px; height: 16px; display: grid; align-items: center; padding: 0; border: 0; background: none; cursor: pointer; }
+.reperes button::before { content: ''; height: 4px; background: #5a4d46; }
+.reperes button:hover::before { background: var(--muted); }
+.reperes button[aria-current="true"]::before { background: var(--text); }
+
+.neuf { padding: 0 7px; background: var(--accent); color: #fff; font-size: 12px; line-height: 18px; font-weight: 700; }
+.neuf[hidden] { display: none; }
+.carte-notes {
+  position: absolute; top: calc(var(--haut) + 20px); right: 20px; width: 316px; padding: 15px 18px 16px; border: 0; border-radius: 8px; background: var(--encre);
+  display: grid; grid-template-columns: minmax(0, 1fr) 12px; align-items: center; column-gap: 14px; text-align: left; cursor: pointer;
+  transition: background-color var(--t-hover) ease, opacity var(--t-ui) ease, transform 350ms var(--ease-out);
+}
+.carte-notes[hidden] { display: none; }
+.carte-notes:hover { background: #241b18; }
+.carte-notes .ligne { display: flex; align-items: center; gap: 9px; font-size: 14px; color: var(--muted); }
+.carte-notes b { display: block; margin-top: 5px; font-size: 19px; line-height: 25px; font-weight: 700; overflow-wrap: break-word; }
+.carte-notes small { display: block; font-size: 14px; line-height: 20px; color: var(--muted); }
+.carte-notes svg { width: 12px; height: 12px; }
+.volet-ouvert .carte-notes { opacity: 0; transform: translateX(24px); pointer-events: none; }
+.voile { position: absolute; inset: 0; background: rgba(13, 9, 8, 0.5); opacity: 0; pointer-events: none; transition: opacity 250ms ease; }
+.volet-ouvert .voile { opacity: 1; pointer-events: auto; }
+.volet {
+  position: absolute; right: 0; top: 0; bottom: 0; width: 460px; display: flex; flex-direction: column; padding-top: var(--haut); background: var(--encre);
+  transform: translateX(100%); visibility: hidden; transition: transform 350ms var(--ease-out), visibility 0s 350ms;
+}
+.volet-ouvert .volet { transform: none; visibility: visible; transition: transform 350ms var(--ease-out); }
+.tete { display: flex; align-items: center; justify-content: space-between; padding: 14px 32px 12px; border-bottom: 1px solid #241b18; font-size: 16px; font-weight: 500; }
+.tete .actions { display: flex; gap: 4px; margin-right: -12px; }
+.tete button { display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px; border: 0; border-radius: 6px; background: none; color: var(--muted); font-size: 14px; font-weight: 500; cursor: pointer; }
+.tete button:hover { background: #241b18; color: var(--text); }
+.tete button[hidden] { display: none; }
+.tete svg { width: 11px; height: 11px; }
+.notes { flex: 1; min-height: 0; padding: 22px 32px 16px; overflow: auto; font-size: 15px; outline-offset: -3px; -webkit-user-select: text; user-select: text; }
+.notes[hidden], .editeur[hidden] { display: none; }
+.notes h2 { font-size: 26px; line-height: 32px; font-weight: 700; overflow-wrap: break-word; }
+.notes .date { margin: 2px 0 18px; color: var(--muted); font-size: 14px; }
+.notes h3 { margin: 0 0 6px; font-size: 15px; font-weight: 700; }
+.notes ul { margin: 0 0 18px; padding: 0; list-style: none; }
+.notes li { position: relative; margin-bottom: 6px; padding-left: 15px; color: #d8cec6; text-wrap: pretty; overflow-wrap: break-word; }
+.notes li::before { content: ''; position: absolute; left: 0; top: 8px; width: 5px; height: 5px; background: var(--accent); }
+.notes > .discret { margin: -6px 0 18px; }
+.avant { border-top: 1px solid #241b18; }
+.avant summary { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; font-size: 14px; cursor: pointer; list-style: none; }
+.avant summary::-webkit-details-marker { display: none; }
+.avant summary b { min-width: 0; font-weight: 500; overflow-wrap: break-word; }
+.avant summary span { flex: none; color: var(--muted); }
+.avant summary:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.avant .discret { margin: -6px 0 14px; }
+
+/* ---------- outils du propriétaire : éditeur et état du serveur ---------- */
+.editeur { flex: 1; min-height: 0; padding: 20px 32px; overflow: auto; }
+.editeur label, .panneau-etat label { display: block; margin: 12px 0 6px; font-size: 14px; font-weight: 500; }
+.editeur label:first-child { margin-top: 0; }
+.editeur input, .editeur textarea, .panneau-etat input {
+  display: block; width: 100%; padding: 10px 12px; border: 1px solid var(--trait); border-radius: 6px; background: var(--creux); color: var(--text); font-size: 14px; line-height: 20px;
+}
+.editeur textarea { resize: vertical; min-height: 62px; }
+.editeur :is(input, textarea)::placeholder, .panneau-etat input::placeholder { color: var(--faint); }
+.aide { color: var(--muted); font-size: 14px; }
+.editeur .aide { margin-top: 12px; }
+.erreur { margin-top: 12px; color: var(--pill-negative-ink); font-size: 14px; }
+.erreur[hidden] { display: none; }
+.valider { height: 44px; padding: 0 18px; border: 0; border-radius: 6px; background: var(--text); color: var(--encre); font-size: 15px; font-weight: 700; cursor: pointer; }
+.valider:hover { background: #fff; }
+.valider:disabled { opacity: 0.6; cursor: default; }
+.discret { padding: 4px 0; border: 0; background: none; color: var(--muted); font-size: 14px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.discret:hover { color: var(--text); }
+.discret.danger { margin-left: auto; color: var(--pill-negative-ink); }
+.discret[hidden] { display: none; }
+.bas-editeur { display: flex; align-items: center; gap: 18px; position: sticky; bottom: -20px; margin: 4px 0 -20px; padding: 12px 0 20px; background: var(--encre); }
+
+.panneau-etat { position: absolute; right: 316px; bottom: calc(100% + 14px); width: 372px; padding: 20px; border: 1px solid var(--trait); border-radius: 8px; background: var(--encre); }
+.panneau-etat[hidden], .panneau-etat [hidden] { display: none; }
+.panneau-etat h2 { font-size: 17px; line-height: 22px; font-weight: 700; }
+.panneau-etat h2 + .aide { margin: 2px 0 14px; }
+.panneau-etat .valider { width: 100%; margin-top: 14px; }
+.panneau-etat .discret { display: block; margin: 10px auto 0; }
+.panneau-etat form { margin: 0; padding: 0; }
+.panneau-etat ol { margin: 0; padding-left: 20px; color: #d8cec6; }
+.panneau-etat li { margin-bottom: 6px; }
+.panneau-etat li a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.choix {
+  display: grid; grid-template-columns: 8px 1fr 16px; gap: 12px; align-items: center; width: 100%; margin-bottom: 8px; padding: 11px 14px; text-align: left;
+  border: 1px solid var(--trait); border-radius: 6px; background: none; font-size: 15px; font-weight: 500; cursor: pointer;
+}
+.choix small { display: block; color: var(--muted); font-size: 13px; line-height: 18px; font-weight: 400; }
+.choix svg { width: 16px; height: 16px; visibility: hidden; }
+.choix[aria-checked="true"] { border-color: var(--text); background: var(--creux); }
+.choix[aria-checked="true"] svg { visibility: visible; }
+
+/* ---------- réglages : onglets ---------- */
+#senraNavReglages { display: none; box-sizing: border-box; flex: none; align-items: center; gap: 24px; width: 100%; height: 48px; padding: 0 var(--pad); border-bottom: 1px solid var(--contour); }
+[data-reglages] #senraNavReglages { display: flex; }
+#senraNavReglages button, #senraNavReglages a { position: relative; height: 100%; display: flex; align-items: center; padding: 0; border: 0; background: none; color: var(--muted); font-size: 15px; cursor: pointer; }
+#senraNavReglages :is(button, a):hover { color: var(--text); }
+#senraNavReglages [aria-current="page"] { color: var(--text); font-weight: 700; }
+#senraNavReglages [aria-current="page"]::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--accent); }
+#senraNavReglages p { display: flex; gap: 16px; margin-left: auto; color: var(--muted); font-size: 13px; white-space: nowrap; }
+
+@media (max-width: 1180px) {
+  .dock nav { gap: 18px; }
+  .dock .logo { margin-right: 16px; }
+  #launch_button { width: 240px; font-size: 26px; }
+  .panneau-etat { right: 256px; }
+  .etat small { max-width: 18ch; }
+  .choix-profil b { max-width: 9ch; }
+  .avancement { width: 280px; }
+}
+
 .panneau, .liste, .resume, .recherche, .memoire, .settingsSenraCarte {
   background: var(--verre); border: 1px solid var(--contour); border-radius: var(--radius-card);
   /* pas de backdrop-filter : le fond est déjà flou, et le flou recalculé à chaque image rendait le défilement saccadé */
   box-shadow: inset 0 1px 0 rgba(255, 240, 230, 0.06);
 }
-.lancement { height: 100%; display: flex; flex-direction: column; overflow: hidden; box-sizing: border-box; }
-.couverture { flex: 1; min-height: 180px; position: relative; overflow: hidden; background: var(--raised); }
-.couverture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; opacity: 0; transition: opacity 1.6s ease; }
-.couverture img.visible { opacity: 1; }
-.couverture img.dessus, #senraFonds .fond.dessus { z-index: 1; }
-@media (prefers-reduced-motion: reduce) { .couverture img, #senraFonds .fond { transition: none; } }
-.lancement .piste { height: 4px; background: var(--rule); }
-.lancement .rempli { height: 100%; width: 0; background: var(--accent); transition: width 200ms linear; }
-.lancement:not([data-progres]) .piste { background: transparent; }
-.bande { display: flex; align-items: center; gap: 24px; padding: 18px 20px 18px 24px; min-height: 92px; box-sizing: border-box;
-  background: rgba(9, 6, 6, 0.35); border-top: 1px solid var(--contour); }
-.bande .texte { min-width: 0; flex: 1; }
-.bande h1 { font-size: var(--fs-title); line-height: 30px; font-weight: 700; letter-spacing: -0.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.bande .texte p { margin-top: 2px; color: var(--muted); }
-.bande .texte p b { color: var(--text); font-weight: 500; }
-.joueurs { flex: none; text-align: right; padding-right: 4px; }
-.joueurs p:first-child { display: flex; align-items: baseline; justify-content: flex-end; gap: 4px; }
-.joueurs b { font-size: var(--fs-kpi); line-height: 26px; font-weight: 500; }
-.joueurs span { color: var(--muted); }
-.joueurs .meta { margin-top: 2px; }
-
-.profil-lancement { position: relative; flex: none; }
-.choix-profil {
-  display: flex; align-items: center; gap: 14px; height: 52px; padding: 0 16px 0 20px; border: 1px solid var(--contour-fort); border-radius: 999px;
-  background: rgba(255, 236, 222, 0.04); cursor: pointer; text-align: left;
-  transition: background-color var(--t-hover) ease, transform var(--t-press) var(--ease-out);
-}
-.choix-profil:hover { background: var(--raised); }
-.choix-profil:active { transform: scale(0.97); }
-.choix-profil:disabled { opacity: 0.5; cursor: default; transform: none; }
-.choix-profil small { display: block; font-size: var(--fs-small); line-height: 14px; color: var(--faint); }
-.choix-profil b { display: block; font-weight: 500; max-width: 15ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.choix-profil svg { width: 12px; height: 12px; color: var(--muted); }
-.menu-profils {
-  position: absolute; right: 0; bottom: calc(100% + 8px); z-index: 10; min-width: 230px; padding: 6px; box-sizing: border-box; border-radius: 12px;
-  background: var(--verre-fort); border: 1px solid var(--contour-fort); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
-  -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
-}
-.menu-profils[hidden] { display: none; }
-.menu-profils button {
-  display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 9px 10px; border: 0; border-radius: 8px;
-  background: none; text-align: left; cursor: pointer; font-size: var(--fs-body);
-}
-.menu-profils button:hover { background: var(--active); }
-.menu-profils small { color: var(--faint); font-size: var(--fs-small); }
-.menu-profils svg { width: 12px; height: 12px; }
-.menu-profils hr { height: 1px; margin: 6px 4px; border: 0; background: var(--control); }
-
-.jouer {
-  flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 52px; min-width: 176px; padding: 0 32px;
-  border: 0; border-radius: 999px; background: var(--primary); color: var(--primary-ink); font-size: 17px; font-weight: 700; cursor: pointer;
-  box-shadow: 0 14px 40px -14px rgba(224, 38, 46, 0.85);
-  transition: background-color var(--t-hover) ease, transform var(--t-press) var(--ease-out);
-}
-.jouer svg { width: 14px; height: 14px; }
-.jouer:hover { background: var(--primary-hover); }
-.jouer:active { transform: scale(0.97); }
-.jouer:disabled { background: var(--active); color: var(--muted); cursor: default; transform: none; box-shadow: none; }
-
-/* anciennes règles d'Helios sur les mêmes identifiants */
-#launch_button {
-  background: var(--primary); padding: 0 32px; font-size: 17px; font-weight: 700; letter-spacing: 0; text-shadow: none;
-  transition: background-color var(--t-hover) ease, transform var(--t-press) var(--ease-out);
-}
-#launch_button:hover, #launch_button:focus { background: var(--primary-hover); text-shadow: none; }
-#launch_button:active { color: var(--primary-ink); text-shadow: none; }
-#launch_button:disabled { background: var(--active); color: var(--muted); pointer-events: none; }
-#launch_details_text { font-size: var(--fs-title); line-height: 30px; }
-#server_status_wrapper { display: block; width: auto; }
-#player_count { color: var(--text); font-size: var(--fs-kpi); font-weight: 500; text-shadow: none; margin-left: 0; }
-#landingPlayerLabel { white-space: nowrap; }
-#user_text { position: static; min-width: 0; font-size: var(--fs-body); font-weight: 500; letter-spacing: 0; text-shadow: none; text-align: left; }
 .loginOptionsMainContent { align-items: stretch; }
 .loginOptionButtonContainer { width: 100%; }
 .loginOptionActions { margin-top: 6px; }
@@ -255,7 +330,7 @@ body:not([data-vue="landingContainer"]):not([data-vue="settingsContainer"]) #sen
 #settingsContainer { background: none; }
 #settingsContainer:before { display: none; }
 #settingsContainerLeft { display: none; }
-#settingsContainerRight { width: 100%; height: 100%; }
+#settingsContainerRight { width: 100%; height: auto; flex: 1; min-height: 0; }
 .settingsTab { box-sizing: border-box; padding: 28px var(--pad) 48px; }
 .settingsTab > *:first-child { margin-top: 0; }
 .settingsTab > *:last-child { margin-bottom: 0; }
