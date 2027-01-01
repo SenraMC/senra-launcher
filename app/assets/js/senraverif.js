@@ -15,6 +15,9 @@ const { Type } = require('helios-distribution-types')
 const FileUtils = require(path.join(path.dirname(require.resolve('helios-core')), 'common', 'util', 'FileUtils.js'))
 const ConfigManager = require('./configmanager')
 
+// fichiers téléchargés d'un coup entre deux occasions d'annuler
+const TAILLE_PAQUET = 60
+
 const validerSansMemoire = FileUtils.validateLocalFile
 
 function slugDe(module){
@@ -93,9 +96,15 @@ function fichiersDistribution(serveur){
  *
  * @param {Object} serveur Le serveur de la distribution (HeliosServer).
  * @param {(etape: 'verification'|'telechargement', pourcent: number) => void} progression
+ * @param {() => boolean} annule Vrai quand le joueur a demandé d'arrêter : une erreur est alors levée à la prochaine étape.
  * @returns {Promise<number>} Le nombre de fichiers téléchargés.
  */
-exports.verifier = async function(serveur, progression){
+exports.verifier = async function(serveur, progression, annule = () => false){
+    const continuer = () => {
+        if(annule()){
+            throw new Error('Lancement annulé')
+        }
+    }
     const commun = ConfigManager.getCommonDirectory()
     const fichierMemoire = path.join(commun, 'senra_verif.json')
     let memoire = {}
@@ -126,6 +135,7 @@ exports.verifier = async function(serveur, progression){
     // même résultat que validateLocalFile, sans relire un fichier inchangé depuis la dernière vérification
     // (les sons et textures sont comptés à part, pendant la passe en parallèle)
     const validerAvecMemoire = async (chemin, algo, hash) => {
+        continuer()
         if(!chemin.startsWith(dossierObjets)){
             avancer()
         }
@@ -182,13 +192,20 @@ exports.verifier = async function(serveur, progression){
         const attendu = getExpectedDownloadSize(aTelecharger)
         let pourcent = -1
         progression('telechargement', 0)
-        await downloadQueue(aTelecharger, recu => {
-            const p = Math.min(100, Math.floor(recu / attendu * 100))
-            if(p !== pourcent){
-                pourcent = p
-                progression('telechargement', p)
-            }
-        })
+        // par paquets : on ne s'arrête qu'entre deux paquets, sans laisser de fichier à moitié écrit
+        let dejaRecu = 0
+        for(let i = 0; i < aTelecharger.length; i += TAILLE_PAQUET){
+            continuer()
+            const paquet = aTelecharger.slice(i, i + TAILLE_PAQUET)
+            await downloadQueue(paquet, recu => {
+                const p = Math.min(100, Math.floor((dejaRecu + recu) / attendu * 100))
+                if(p !== pourcent){
+                    pourcent = p
+                    progression('telechargement', p)
+                }
+            })
+            dejaRecu += getExpectedDownloadSize(paquet)
+        }
         progression('telechargement', 100)
     }
     return aTelecharger.length
