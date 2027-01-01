@@ -182,7 +182,8 @@ body:not([data-vue="landingContainer"]):not([data-vue="settingsContainer"]) #sen
 #launch_button:disabled, #launch_button:disabled:hover { background: #2b211e; color: var(--muted); font-size: 22px; }
 
 /* ---------- accueil : image, patch notes ---------- */
-.couverture { position: absolute; inset: 0; overflow: hidden; }
+/* isolation : l'image qui arrive passe devant les autres images, jamais devant la carte ou le volet */
+.couverture { position: absolute; inset: 0; overflow: hidden; isolation: isolate; }
 .couverture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; opacity: 0; transition: opacity 1.6s ease; }
 .couverture img.visible { opacity: 1; }
 .couverture img.dessus, #senraFonds .fond.dessus { z-index: 1; }
