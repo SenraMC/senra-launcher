@@ -40,7 +40,7 @@ let updateCheckListener
 // Senra : à l'ouverture, le launcher cherche une nouvelle version. S'il y en a une, le joueur doit l'accepter
 // (téléchargement, installation sans fenêtre, le launcher se rouvre) ou le launcher se ferme.
 // macOS : pas d'installation automatique sans signature Apple, « Mettre à jour » ouvre le .dmg à télécharger.
-// Une version publiée pendant que le launcher est ouvert : entrée « Mise à jour » dans la barre latérale.
+// Une version publiée pendant que le launcher est ouvert : entrée « Mise à jour » dans la barre du bas.
 // Une version publiée pendant que le launcher est ouvert (vérifié toutes les 5 minutes) : page de mise à jour tout de suite,
 // ou, si le jeu est ouvert, une fenêtre qui prévient et la page dès que le jeu se ferme (senramaj.js).
 const ATTENTE_VERIFICATION = 15000
@@ -253,7 +253,7 @@ function quitterLauncher(){
 
 function showUpdateUI(info){
     //TODO Make this message a bit more informative `${info.version}`
-    // Senra : une entrée « Mise à jour prête » apparaît dans la barre latérale.
+    // Senra : une entrée « Mise à jour » apparaît dans la barre du bas.
     // Le clic est déjà relié dans uibinder.js (allerA('maj')).
     document.getElementById('senraNavMaj').hidden = false
 }

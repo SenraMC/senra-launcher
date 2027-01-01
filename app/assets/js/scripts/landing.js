@@ -43,6 +43,49 @@ const loggerLanding = LoggerUtil.getLogger('Landing')
 
 let lancementEnCours = false
 let jeuOuvert = false
+// Senra : la vérification et le téléchargement des fichiers peuvent être annulés (pas l'installation de Java ni le démarrage du jeu)
+let annulable = false
+let annulationDemandee = false
+
+/** Le bouton du coin : Jouer, Annuler, En jeu, ou fermé quand le serveur est en développement. */
+function majBoutonJouer(){
+    const bloque = !lancementEnCours && !jeuOuvert && jouerBloque()
+    const bouton = document.getElementById('launch_button')
+    let texte = 'Jouer', icone = '#i-jouer'
+    if(jeuOuvert){
+        texte = 'En jeu'
+        icone = null
+    } else if(lancementEnCours){
+        texte = annulationDemandee ? 'Annulation…' : annulable ? 'Annuler' : 'Lancement…'
+        icone = null
+    } else if(bloque){
+        texte = 'Bientôt'
+        icone = '#i-verrou'
+    }
+    document.getElementById('senraTexteJouer').textContent = texte
+    const use = document.getElementById('senraIconeJouer')
+    use.parentElement.style.display = icone ? '' : 'none'
+    if(icone){
+        use.setAttribute('href', icone)
+    }
+    bouton.toggleAttribute('data-calme', lancementEnCours || jeuOuvert || bloque)
+    bouton.disabled = lancementEnCours ? !annulable || annulationDemandee : (jeuOuvert || bloque || ConfigManager.getSelectedServer() == null)
+}
+
+function permettreAnnulation(possible){
+    annulable = possible
+    majBoutonJouer()
+}
+
+/** À appeler entre deux étapes : arrête le lancement si le joueur a cliqué sur Annuler. */
+function lancementAnnule(){
+    if(!annulationDemandee){
+        return false
+    }
+    remote.getCurrentWindow().setProgressBar(-1)
+    toggleLaunchArea(false)
+    return true
+}
 
 // Senra : l'image de l'accueil et le fond de la fenêtre changent ensemble toutes les 6 s, en fondu
 // (orange d'abord, puis bleu, violet, vert, neige). La nouvelle image passe par-dessus, l'ancienne s'efface ensuite.
@@ -54,19 +97,38 @@ function montrerFond(n){
         const nouveau = Array.from(groupe).find(e => Number(e.dataset.fond) === n)
         groupe.forEach(e => e.classList.toggle('dessus', e === nouveau))
         nouveau.classList.add('visible')
-        setTimeout(() => groupe.forEach(e => {
-            if(e !== nouveau){
-                e.classList.remove('visible')
+        setTimeout(() => {
+            // une autre image a été choisie entre-temps : c'est son tour de ranger les anciennes
+            if(fondActuel === n){
+                groupe.forEach(e => e.classList.toggle('visible', e === nouveau))
             }
-        }), 1700)
+        }, 1700)
     }
 }
-setInterval(() => {
-    if(!document.hidden){
-        fondActuel = (fondActuel + 1) % NOMBRE_FONDS
-        montrerFond(fondActuel)
+// repères en bas à gauche : l'image affichée, et un clic pour en choisir une
+const reperes = Array.from({ length: NOMBRE_FONDS }, (_, i) => {
+    const b = document.createElement('button')
+    b.type = 'button'
+    b.setAttribute('aria-label', `Image ${i + 1}`)
+    b.onclick = () => choisirFond(i)
+    return b
+})
+document.getElementById('senraReperes').append(...reperes)
+let minuterieFond
+function choisirFond(n){
+    clearInterval(minuterieFond)
+    minuterieFond = setInterval(() => {
+        if(!document.hidden){
+            choisirFond((fondActuel + 1) % NOMBRE_FONDS)
+        }
+    }, DUREE_FOND)
+    reperes.forEach((b, i) => b.setAttribute('aria-current', String(i === n)))
+    if(n !== fondActuel){
+        fondActuel = n
+        montrerFond(n)
     }
-}, DUREE_FOND)
+}
+choisirFond(0)
 
 /* Launch Progress Wrapper Functions */
 
@@ -77,6 +139,10 @@ setInterval(() => {
  */
 function toggleLaunchArea(loading){
     lancementEnCours = loading
+    if(!loading){
+        annulable = false
+        annulationDemandee = false
+    }
     if(loading){
         senraLancement.setAttribute('data-progres', '')
     } else {
@@ -85,7 +151,7 @@ function toggleLaunchArea(loading){
         launch_details_text.textContent = Lang.queryJS('senra.pretAJouer') || 'Prêt à jouer'
         majResumeAccueil()
     }
-    document.getElementById('launch_button').disabled = loading || jeuOuvert || ConfigManager.getSelectedServer() == null
+    majBoutonJouer()
     document.getElementById('senraChoixProfil').disabled = loading || jeuOuvert
 }
 
@@ -100,11 +166,11 @@ function etatEnJeu(enJeu){
     if(!enJeu){
         ipcRenderer.send('senraEnJeu', false)
     }
-    document.getElementById('senraTexteJouer').textContent = enJeu ? 'En jeu' : 'Jouer'
+    senraLancement.toggleAttribute('data-enjeu', enJeu)
     toggleLaunchArea(false)
     if(enJeu){
         launch_details_text.textContent = 'Minecraft est ouvert'
-        senraSousTitre.textContent = 'Ferme le jeu pour relancer ou changer de profil.'
+        senraSousTitre.textContent = ''
     }
 }
 
@@ -138,17 +204,23 @@ function setDownloadPercentage(percent){
     setLaunchPercentage(percent)
 }
 
-/**
- * Enable or disable the launch button.
- *
- * @param {boolean} val True to enable, false to disable.
- */
-function setLaunchEnabled(val){
-    document.getElementById('launch_button').disabled = !val || lancementEnCours || jeuOuvert
-}
-
 // Bind launch button
 document.getElementById('launch_button').addEventListener('click', async e => {
+    if(lancementEnCours){
+        if(annulable){
+            annulationDemandee = true
+            majBoutonJouer()
+        }
+        return
+    }
+    // Senra : l'état du serveur est relu juste avant de lancer (il a pu être fermé depuis la dernière minute)
+    toggleLaunchArea(true)
+    setLaunchDetails(Lang.queryJS('landing.launch.pleaseWait'))
+    await relireAccueil()
+    if(jouerBloque()){
+        toggleLaunchArea(false)
+        return
+    }
     loggerLanding.info('Launching game..')
     try {
         const server = (await DistroAPI.getDistribution()).getServerById(ConfigManager.getSelectedServer())
@@ -194,6 +266,10 @@ function updateSelectedAccount(authUser){
         tete.removeAttribute('src')
     }
     user_text.textContent = username
+    // senraaccueil.js est chargé juste après ce fichier, et fait ce calcul lui-même la première fois
+    if(typeof compteChange === 'function'){
+        compteChange()
+    }
 }
 updateSelectedAccount(ConfigManager.getSelectedAccount())
 
@@ -207,13 +283,12 @@ async function updateSelectedServer(serv){
     if(serv != null){
         const fabric = serv.modules.find(m => m.rawModule.type === 'Fabric')
         const versionFabric = fabric ? fabric.mavenComponents.version : '—'
-        document.getElementById('senraNomServeur').textContent = serv.rawServer.name
         document.getElementById('senraMetaServeur').textContent = `Minecraft ${serv.rawServer.minecraftVersion} · Fabric ${versionFabric}`
     }
     if(getCurrentView() === VIEWS.settings){
         animateSettingsTabRefresh()
     }
-    setLaunchEnabled(serv != null)
+    majBoutonJouer()
     majResumeAccueil()
 }
 
@@ -255,9 +330,6 @@ async function majResumeAccueil(){
     SenraProfils.enregistrer(id)
     const profil = SenraProfils.actif(id)
     document.getElementById('senraNomProfil').textContent = profil.nom
-    if(!lancementEnCours && !jeuOuvert){
-        senraSousTitre.innerHTML = `Pack ${d.serv.rawServer.version} · <b>${compterMods(d.mods, profil)} mods</b> dans ce profil`
-    }
     rendreMenuProfils(d)
 }
 
@@ -299,29 +371,18 @@ document.getElementById('senraMenuProfils').addEventListener('click', async e =>
 document.addEventListener('click', () => ouvrirMenuProfils(false))
 document.addEventListener('keydown', e => { if(e.key === 'Escape') ouvrirMenuProfils(false) })
 
-/* ---------- statut du serveur : nombre de joueurs et heure d'actualisation ---------- */
+/* ---------- statut du serveur de jeu (affiché par senraaccueil.js) ---------- */
 
 const refreshServerStatus = async (_fade = false) => {
     loggerLanding.info('Refreshing Server Status')
     const serv = (await DistroAPI.getDistribution()).getServerById(ConfigManager.getSelectedServer())
-    const heure = new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })
-    const point = document.getElementById('senraPointServeur')
-    const texte = document.getElementById('senraTexteServeur')
     try {
         const servStat = await getServerStatus(47, serv.hostname, serv.port)
-        document.getElementById('player_count').textContent = String(servStat.players.online)
-        document.getElementById('senraPlaces').textContent = `/ ${servStat.players.max}`
-        document.getElementById('landingPlayerLabel').textContent = `connectés · actualisé à ${heure}`
-        point.classList.remove('ferme')
-        texte.textContent = 'En ligne'
+        noterPing({ enLigne: true, joueurs: servStat.players.online })
     } catch (err) {
         loggerLanding.warn('Unable to refresh server status, assuming offline.')
         loggerLanding.debug(err)
-        document.getElementById('player_count').textContent = '—'
-        document.getElementById('senraPlaces').textContent = ''
-        document.getElementById('landingPlayerLabel').textContent = `serveur injoignable · essai à ${heure}`
-        point.classList.add('ferme')
-        texte.textContent = 'Fermé'
+        noterPing({ enLigne: false })
     }
 }
 
@@ -586,6 +647,7 @@ async function dlAsync(login = true) {
     loggerLaunchSuite.info('Validating files.')
     setLaunchDetails(Lang.queryJS('landing.dlAsync.validatingFileIntegrity'))
     let etapeVerif = 'verification'
+    permettreAnnulation(true)
     try {
         const debut = Date.now()
         const telecharges = await SenraVerif.verifier(serv, (etape, pourcent) => {
@@ -598,9 +660,13 @@ async function dlAsync(login = true) {
             } else {
                 setLaunchPercentage(pourcent)
             }
-        })
+        }, () => annulationDemandee)
         loggerLaunchSuite.info(`Fichiers vérifiés en ${Date.now() - debut} ms, ${telecharges} téléchargé(s).`)
     } catch (err) {
+        if(lancementAnnule()){
+            loggerLaunchSuite.info('Lancement annulé par le joueur.')
+            return
+        }
         loggerLaunchSuite.error('Error during file validation.', err)
         const titre = etapeVerif === 'telechargement' ? 'landing.dlAsync.errorDuringFileDownloadTitle' : 'landing.dlAsync.errorDuringFileVerificationTitle'
         showLaunchFailure(Lang.queryJS(titre), err.displayable || Lang.queryJS('landing.dlAsync.seeConsoleForDetails'))
@@ -627,6 +693,10 @@ async function dlAsync(login = true) {
         return
     }
 
+    if(lancementAnnule()){
+        return
+    }
+    permettreAnnulation(false)
     setLaunchDetails(Lang.queryJS('landing.dlAsync.preparingToLaunch'))
 
     const mojangIndexProcessor = new MojangIndexProcessor(

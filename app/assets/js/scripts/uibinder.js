@@ -479,9 +479,9 @@ async function devModeToggle() {
     syncModConfigurations(data)
 }
 
-/* ---------- Senra : barre latérale et navigation ---------- */
+/* ---------- Senra : barre du bas et navigation ---------- */
 
-// Onglet des réglages ouvert par chaque entrée de la barre latérale.
+// Onglet des réglages ouvert par chaque entrée (barre du bas et onglets des réglages).
 const SENRA_ONGLETS = {
     mods: 'settingsTabMods',
     compte: 'settingsTabAccount',
@@ -492,9 +492,12 @@ const SENRA_ONGLETS = {
     maj: 'settingsTabUpdate'
 }
 let senraCible = 'accueil'
+// « Réglages » rouvre le dernier onglet consulté
+let dernierReglage = 'compte'
+const REGLAGES = ['compte', 'minecraft', 'java', 'launcher', 'apropos', 'maj']
 
 /**
- * Note la vue affichée sur <body data-vue>, pour montrer la barre latérale
+ * Note la vue affichée sur <body data-vue>, pour montrer la barre du bas
  * seulement sur l'accueil et les réglages.
  */
 function marquerVue(vue){
@@ -506,8 +509,13 @@ function marquerVue(vue){
 
 function marquerNav(cible){
     senraCible = cible
-    document.querySelectorAll('#senraLaterale [data-cible]').forEach(b => {
-        if(b.dataset.cible === cible){
+    const reglage = REGLAGES.includes(cible)
+    if(reglage && cible !== 'maj'){
+        dernierReglage = cible
+    }
+    document.body.toggleAttribute('data-reglages', reglage)
+    document.querySelectorAll('[data-cible]').forEach(b => {
+        if(b.dataset.cible === cible || (reglage && b.dataset.cible === 'reglages')){
             b.setAttribute('aria-current', 'page')
         } else {
             b.removeAttribute('aria-current')
@@ -516,11 +524,14 @@ function marquerNav(cible){
 }
 
 /**
- * Ouvre l'accueil ou un onglet des réglages depuis la barre latérale.
+ * Ouvre l'accueil ou un onglet des réglages.
  *
- * @param {string} cible accueil | mods | compte | minecraft | java | launcher | apropos | maj
+ * @param {string} cible accueil | mods | reglages | compte | minecraft | java | launcher | apropos | maj
  */
 async function allerA(cible){
+    if(cible === 'reglages'){
+        cible = dernierReglage
+    }
     if(cible === senraCible && (cible !== 'accueil' || getCurrentView() === VIEWS.landing) && (cible === 'accueil' || getCurrentView() === VIEWS.settings)){
         return
     }
@@ -546,7 +557,7 @@ async function allerA(cible){
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('#senraLaterale [data-cible]').forEach(b => {
+    document.querySelectorAll('[data-cible]').forEach(b => {
         b.addEventListener('click', () => allerA(b.dataset.cible))
     })
     marquerNav('accueil')
