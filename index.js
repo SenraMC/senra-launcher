@@ -16,6 +16,9 @@ const LangLoader                        = require('./app/assets/js/langloader')
 // Setup Lang
 LangLoader.setupLanguage()
 
+// Senra : publication de l'état du serveur et des patch notes (propriétaire)
+require('./app/assets/js/senrapublication').installer()
+
 // Senra : jamais d'envoi vers une fenêtre déjà fermée (à la fermeture du launcher, une erreur de mise à jour
 // faisait apparaître « Object has been destroyed »)
 function envoyerMaj(event, ...args) {
