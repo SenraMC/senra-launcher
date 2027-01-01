@@ -98,7 +98,7 @@ async function publier(changement){
             return accueil
         }
         if(envoi.status === 403 || envoi.status === 404){
-            throw new ErreurPublication('cle', 'Ta clé n\'a pas le droit d\'écrire dans senra-accueil. Crée-la avec « Contents : Read and write ».')
+            throw new ErreurPublication('cle', 'Ta clé n\'a pas accès au dépôt senra-accueil. Vérifie qu\'il existe, qu\'il est choisi dans ta clé, et que « Contents » est en « Read and write ».')
         }
         if(envoi.status !== 409){
             throw new ErreurPublication('github', `GitHub a répondu une erreur (${envoi.status}). Réessaie dans un instant.`)
