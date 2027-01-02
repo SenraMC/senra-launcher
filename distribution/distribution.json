@@ -229,7 +229,7 @@
           }
         },
         {
-          "id": "fr.senramc.mods:senra-mod:1.31.0@jar",
+          "id": "fr.senramc.mods:senra-mod:1.32.0@jar",
           "name": "Senra Mod",
           "type": "FabricMod",
           "required": {
@@ -237,19 +237,41 @@
             "def": true
           },
           "artifact": {
-            "size": 20481633,
-            "MD5": "e93f28b23af37fa93c54e955fd12c253",
-            "url": "https://raw.githubusercontent.com/SenraMC/senra-launcher/main/distribution/fichiers/mods/senra-mod-1.31.0.jar"
+            "size": 20521882,
+            "MD5": "b76afc6adb53d608e0d8972b4388f468",
+            "url": "https://raw.githubusercontent.com/SenraMC/senra-launcher/main/distribution/fichiers/mods/senra-mod-1.32.0.jar"
           },
           "senra": {
             "categorie": "obligatoires",
-            "desc": "Tout Senra en un seul mod : menus, carte ninja, combat, académie, missions, corbeau, interactions et gravité.",
+            "desc": "Tout Senra en un seul mod : menus, carte ninja, combat, académie, missions, corbeau, caisses, interactions et gravité.",
             "maison": true,
             "icone": null,
             "libs": [
               "cloth-config"
             ],
             "version": "1.15.0"
+          }
+        },
+        {
+          "id": "fr.senramc.mods:senra-images:1.0.0@jar",
+          "name": "Senra Images",
+          "type": "FabricMod",
+          "required": {
+            "value": true,
+            "def": true
+          },
+          "artifact": {
+            "size": 19020645,
+            "MD5": "6f4bb511039cb80b9576f34d10fa79b3",
+            "url": "https://raw.githubusercontent.com/SenraMC/senra-launcher/main/distribution/fichiers/mods/senra-images-1.0.0.jar"
+          },
+          "senra": {
+            "categorie": "obligatoires",
+            "desc": "Les images et les sons des caisses et des nouveaux messagers.",
+            "maison": true,
+            "icone": null,
+            "libs": [],
+            "version": "1.0.0"
           }
         },
         {
